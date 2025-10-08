@@ -133,7 +133,7 @@
             Console.Write("Введите слово: ");
             string? word = Console.ReadLine()?.Trim().ToLower();
 
-            if(word != null)
+            if(!string.IsNullOrEmpty(word))
             {
                 bool exists = trie.Contains(word);
                 Console.WriteLine(exists ? "Слово найдено!" : "Слова нет в словаре.");
@@ -147,7 +147,7 @@
             Console.Write("Введите префикс: ");
             string? prefix = Console.ReadLine()?.Trim().ToLower();
 
-            if (prefix != null)
+            if (!string.IsNullOrEmpty(prefix))
             {
                 var results = trie.GetByPrefix(prefix);
                 Console.WriteLine($"Найдено {results.Count} слов:");

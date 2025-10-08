@@ -30,10 +30,10 @@
             {
                 foreach (var symbol in word)
                 {
-                    if (!node.Children.TryGetValue(symbol, out node))
+                    if (!node.Children.TryGetValue(symbol, out var next))
                         return false;
 
-                    node = node.Children[symbol];
+                    node = next;
                 }
             }
             catch (KeyNotFoundException exception)
@@ -42,7 +42,7 @@
                 return false;
             }
 
-            return node.IsWord;
+            return node != null && node.IsWord;
         }
 
         public List<string> GetByPrefix(string prefix)
@@ -50,14 +50,15 @@
             var result = new List<string>();
             var node = Root;
 
-            foreach( var symbol in prefix)
+            foreach (var symbol in prefix)
             {
-                if(!node.Children.TryGetValue(symbol, out node))
+                if (!node.Children.TryGetValue(symbol, out var next))
                     return result;
+
+                node = next;
             }
 
             Collect(node, prefix, result);
-
             return result;
         }
 
