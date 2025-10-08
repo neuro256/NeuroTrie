@@ -9,7 +9,8 @@ namespace NeuroTrie
         {
             WriteIndented = false,
             IncludeFields = true,
-            DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
+            Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+            DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingDefault
         };
 
         public static void Save(Trie trie, string filePath)
