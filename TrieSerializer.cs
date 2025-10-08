@@ -1,23 +1,31 @@
-﻿using System.Runtime.Serialization.Formatters.Binary;
-
-#pragma warning disable SYSLIB0011
+﻿using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace NeuroTrie
 {
     public static class TrieSerializer
     {
+        private static readonly JsonSerializerOptions options = new()
+        {
+            WriteIndented = false,
+            IncludeFields = true,
+            DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
+        };
+
         public static void Save(Trie trie, string filePath)
         {
-            using var fs = new FileStream(filePath, FileMode.Create);
-            var bf = new BinaryFormatter();
-            bf.Serialize(fs, trie);
+            var json = JsonSerializer.Serialize(trie, options);
+            File.WriteAllText(filePath, json);
         }
 
         public static Trie Load(string filePath)
         {
-            using var fs = new FileStream(filePath, FileMode.Open);
-            var bf = new BinaryFormatter();
-            return (Trie)bf.Deserialize(fs);
+            if (!File.Exists(filePath))
+                throw new FileNotFoundException("Файл не найден", filePath);
+
+            var json = File.ReadAllText(filePath);
+            return JsonSerializer.Deserialize<Trie>(json, options)
+                   ?? throw new InvalidOperationException("Ошибка при загрузке trie");
         }
     }
 }

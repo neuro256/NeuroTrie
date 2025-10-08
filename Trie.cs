@@ -3,16 +3,11 @@
     [Serializable]
     public class Trie
     {
-        private readonly TrieNode _root;
-
-        public Trie()
-        {
-            _root = new();
-        }
+        public TrieNode Root { get; set; } = new TrieNode();
 
         public void Insert(string word)
         {
-            var node = _root;
+            var node = Root;
             
             foreach (var symbol in word)
             {
@@ -29,14 +24,22 @@
 
         public bool Contains(string word)
         {
-            var node = _root;
+            var node = Root;
 
-            foreach(var symbol in word)
+            try
             {
-                if (!node.Children.TryGetValue(symbol, out node))
-                    return false;
+                foreach (var symbol in word)
+                {
+                    if (!node.Children.TryGetValue(symbol, out node))
+                        return false;
 
-                node = node.Children[symbol];
+                    node = node.Children[symbol];
+                }
+            }
+            catch (KeyNotFoundException exception)
+            {
+                Console.WriteLine(exception.Message);
+                return false;
             }
 
             return node.IsWord;
@@ -45,7 +48,7 @@
         public List<string> GetByPrefix(string prefix)
         {
             var result = new List<string>();
-            var node = _root;
+            var node = Root;
 
             foreach( var symbol in prefix)
             {
